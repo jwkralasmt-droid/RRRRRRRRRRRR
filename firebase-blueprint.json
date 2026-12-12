@@ -1,0 +1,288 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Customer account profile and saved default delivery address in Aden.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 20,
+          "pattern": "^(\\+[1-9][0-9]{6,14}|)$"
+        },
+        "phoneVerified": {
+          "type": "boolean"
+        },
+        "defaultAreaIndex": {
+          "type": "integer"
+        },
+        "defaultStreet": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "defaultNeighborhood": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "defaultLandmark": {
+          "type": "string",
+          "maxLength": 250
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "name", "phone", "createdAt", "updatedAt"]
+    },
+    "OrderRecord": {
+      "title": "OrderRecord",
+      "description": "Customer restaurant delivery order for Joker Capital.",
+      "type": "object",
+      "properties": {
+        "orderNumber": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 20,
+          "pattern": "^JC-[0-9]{5,10}$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "customerName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "customerPhone": {
+          "type": "string",
+          "maxLength": 20,
+          "pattern": "^\\+[1-9][0-9]{6,14}$"
+        },
+        "areaName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "areaIndex": {
+          "type": "integer"
+        },
+        "street": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "neighborhood": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "landmark": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "locationLat": {
+          "type": "number"
+        },
+        "locationLng": {
+          "type": "number"
+        },
+        "items": {
+          "type": "array"
+        },
+        "subtotal": {
+          "type": "number"
+        },
+        "deliveryFee": {
+          "type": "number"
+        },
+        "total": {
+          "type": "number"
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["cash", "transfer"]
+        },
+        "bankAccountName": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "transferRef": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "orderNote": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "status": {
+          "type": "string",
+          "enum": ["sent_to_whatsapp", "confirmed", "cancelled"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "orderNumber",
+        "userId",
+        "customerName",
+        "customerPhone",
+        "areaName",
+        "areaIndex",
+        "street",
+        "neighborhood",
+        "landmark",
+        "items",
+        "subtotal",
+        "deliveryFee",
+        "total",
+        "paymentMethod",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StorefrontConfig": {
+      "title": "StorefrontConfig",
+      "description": "Dynamic restaurant settings, texts, menu categories, prices, promos, delivery zones, and bank accounts synced in real time.",
+      "type": "object",
+      "properties": {
+        "settings": {
+          "type": "object"
+        },
+        "categories": {
+          "type": "array"
+        },
+        "promos": {
+          "type": "array"
+        },
+        "zones": {
+          "type": "array"
+        },
+        "bankAccounts": {
+          "type": "array"
+        },
+        "updatedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "settings",
+        "categories",
+        "promos",
+        "zones",
+        "bankAccounts",
+        "updatedBy",
+        "updatedAt"
+      ]
+    },
+    "AdminSecurityConfig": {
+      "title": "AdminSecurityConfig",
+      "description": "Salted SHA-256 passcode verifier for the in-app Admin Panel.",
+      "type": "object",
+      "properties": {
+        "passcodeSalt": {
+          "type": "string",
+          "minLength": 16,
+          "maxLength": 64
+        },
+        "passcodeHash": {
+          "type": "string",
+          "minLength": 64,
+          "maxLength": 128
+        },
+        "updatedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["passcodeSalt", "passcodeHash", "updatedBy", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Admin role marker document for RBAC verification.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private customer profile and default Aden delivery address."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/OrderRecord" },
+      "description": "Customer delivery orders owned by the authenticated user or managed by admin."
+    },
+    "/storefront/{docId}": {
+      "schema": { "$ref": "#/entities/StorefrontConfig" },
+      "description": "Public dynamic menu, prices, promos, zones, bank accounts, and app settings."
+    },
+    "/storefront_admin/{docId}": {
+      "schema": { "$ref": "#/entities/AdminSecurityConfig" },
+      "description": "Admin-only passcode hash metadata for unlocking the in-app Admin Panel."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Admin RBAC membership documents."
+    }
+  }
+}

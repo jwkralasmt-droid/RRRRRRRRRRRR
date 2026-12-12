@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>معاينة تطبيق جوكر العاصمة</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--red:#E5261F;--orange:#F28C1B;--lime:#8DB92A;--yellow:#FBD96A;--bg:#efece8;--sf:#fff;--tx:#333;--mu:#777;--ln:#e8e8e8;--ch:#f4f4f4;--tint:#fff6d9;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111;--sf:#1d1d1d;--tx:#f0f0f0;--mu:#aaa;--ln:#333;--ch:#2a2a2a;--tint:#3a3320;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#111;--sf:#1d1d1d;--tx:#f0f0f0;--mu:#aaa;--ln:#333;--ch:#2a2a2a;--tint:#3a3320;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:Cairo,"Segoe UI",Tahoma,sans-serif;font-size:15px}
+.demo{background:var(--tx);color:var(--sf);text-align:center;font-size:12px;padding:6px 10px}
+.app{max-width:440px;margin:0 auto;background:var(--sf);min-height:100vh;padding-bottom:96px}
+@media(min-width:480px){.app{margin:16px auto;border-radius:22px;overflow:hidden;min-height:0;box-shadow:0 6px 30px rgba(0,0,0,.18)}}
+header{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:4px solid var(--red)}
+header img{width:44px;height:44px;border-radius:10px}
+header h1{margin:0;font-size:19px;font-weight:800;line-height:1.2}
+header small{color:var(--mu);font-size:11px}
+.cb{margin-inline-start:auto;position:relative;background:var(--ch);border:0;border-radius:12px;padding:8px 11px;font-size:18px;cursor:pointer;color:var(--tx)}
+.cb i{position:absolute;top:-4px;inset-inline-start:-4px;background:var(--red);color:#fff;font-style:normal;font-size:11px;font-weight:800;border-radius:9px;min-width:18px;text-align:center;padding:1px 4px}
+.pad{padding:12px 14px}
+input,select,textarea{width:100%;font:inherit;color:var(--tx);background:var(--ch);border:1px solid transparent;border-radius:12px;padding:10px 12px;margin:4px 0 8px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--orange)}
+input.bad{border-color:var(--red)}
+#chips{display:flex;gap:8px;overflow-x:auto;padding:0 14px 8px}
+.chip{flex:none;border:1px solid var(--ln);background:var(--sf);color:var(--tx);border-radius:20px;padding:7px 13px;font:600 13px Cairo,sans-serif;cursor:pointer}
+.chip.on{background:var(--red);border-color:var(--red);color:#fff}
+.it{display:flex;align-items:center;gap:11px;padding:10px;margin:0 14px 8px;border:1px solid var(--ln);border-radius:16px}
+.ic{width:50px;height:50px;border-radius:12px;background:var(--tint);display:grid;place-items:center;font-size:24px;flex:none}
+.nm{flex:1;display:flex;flex-direction:column;line-height:1.35}
+.nm span{color:var(--red);font-weight:800}
+.plus{width:38px;height:38px;border-radius:50%;border:0;background:var(--red);color:#fff;font-size:22px;cursor:pointer}
+.q{display:flex;align-items:center;gap:6px}
+.q button{width:32px;height:32px;border-radius:50%;border:2px solid var(--red);background:none;color:var(--red);font-size:18px;font-weight:800;cursor:pointer}
+.mut{color:var(--mu);text-align:center;padding:20px}
+.bar{position:fixed;bottom:0;inset-inline:0;max-width:440px;margin:0 auto;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));background:var(--sf)}
+.btn{display:flex;justify-content:space-between;width:100%;border:0;border-radius:14px;padding:13px 16px;font:800 15px Cairo,sans-serif;color:#fff;background:var(--red);cursor:pointer}
+.btn.g{background:var(--lime);justify-content:center}
+.ln{padding:10px 0;border-bottom:1px solid var(--ln)}
+.ln .r{display:flex;align-items:center;gap:8px}
+.ln .nm{flex:1}
+.ln input{font-size:13px;padding:6px 10px;margin:6px 0 0}
+h2{font-size:16px;font-weight:800;margin:18px 0 6px}
+.back{background:none;border:0;font-size:22px;color:var(--tx);cursor:pointer;padding:0 4px}
+.tt{display:flex;align-items:center;gap:6px;padding:10px 10px 0}
+.tt b{font-size:18px;font-weight:800}
+.two{display:flex;gap:8px}
+.two>*{flex:1}
+.tile{border:1px solid var(--ln);border-radius:14px;padding:12px 8px;text-align:center;background:var(--sf);color:var(--tx);font:700 14px Cairo,sans-serif;cursor:pointer}
+.tile.on{border:2px solid var(--red);color:var(--red);background:var(--tint)}
+.acc{display:flex;align-items:center;gap:8px;border:1px solid var(--ln);border-radius:12px;padding:10px;margin-top:8px;cursor:pointer}
+.acc.on{border:2px solid var(--red)}
+.box{background:var(--tint);border-radius:14px;padding:12px;margin-top:10px;font-size:14px}
+.box b{font-size:17px}
+.cp{border:0;background:var(--ch);color:var(--tx);border-radius:8px;padding:4px 10px;font:600 12px Cairo,sans-serif;cursor:pointer}
+.row{display:flex;justify-content:space-between;padding:3px 0}
+.row.t{font-weight:800;color:var(--red);font-size:17px;border-top:1px solid var(--ln);margin-top:4px;padding-top:8px}
+.loc{display:flex;gap:8px;margin-bottom:6px}
+.loc button{flex:1;background:none;border:1px solid var(--ln);color:var(--tx);border-radius:12px;padding:9px;font:600 13px Cairo,sans-serif;cursor:pointer}
+.ok{color:var(--lime);font-size:13px;font-weight:600}
+.ah{display:flex;align-items:flex-start;gap:10px;margin-top:18px}
+.ah h2{margin:10px 0 0;white-space:nowrap}
+.cbx{position:relative;flex:1;min-width:0}
+.cbx #as{margin:0;padding:10px 36px}
+.mg{position:absolute;inset-inline-start:11px;top:10px;font-size:15px;pointer-events:none}
+.cx{position:absolute;inset-inline-end:6px;top:6px;width:28px;height:28px;border:0;border-radius:50%;background:var(--ln);color:var(--tx);font-size:12px;cursor:pointer}
+.ol{position:absolute;top:calc(100% + 4px);inset-inline-end:0;width:min(340px,calc(100vw - 28px));max-height:280px;overflow:auto;background:var(--sf);border:1px solid var(--ln);border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.22);z-index:5}
+.op{display:flex;flex-direction:column;padding:9px 12px;border-bottom:1px solid var(--ln);cursor:pointer}
+.op small{color:var(--mu)}
+.op:hover,.op.ac{background:var(--tint)}
+.pt{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px 14px 2px;scrollbar-width:none;position:relative}
+.pt::-webkit-scrollbar{display:none}
+.pc{flex:0 0 88%;scroll-snap-align:center;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:128px;border-radius:20px;padding:14px 16px;color:#fff;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.18)}
+.pc.c0{background:linear-gradient(225deg,#E5261F,#B8140E)}
+.pc.c1{background:linear-gradient(225deg,#3a3a3a,#262626)}
+.pc:focus-visible{outline:3px solid var(--orange)}
+.px{display:flex;flex-direction:column;gap:3px;min-width:0}
+.px small{color:var(--yellow);font-weight:600;font-size:12px}
+.px b{font-size:17px;font-weight:800;line-height:1.3}
+.pr{display:flex;align-items:baseline;gap:8px;margin-top:3px}
+.pr span{font-size:18px;font-weight:800}
+.pr s{font-size:13px;opacity:.75}
+.pi{font-size:58px;line-height:1;flex:none}
+.pi img{width:96px;height:96px;object-fit:cover;border-radius:16px;display:block}
+.pd{display:flex;justify-content:center;gap:6px;padding:8px 0 2px}
+.pd button{border:0;padding:0;width:8px;height:8px;border-radius:4px;background:var(--ln);cursor:pointer;transition:width .25s,background .25s}
+.pd button.on{width:22px;background:var(--red)}
+.it.fl{outline:2px solid var(--red);outline-offset:2px;background:var(--tint)}
+a.btn{text-decoration:none;margin-bottom:8px}
+dialog{border:0;border-radius:18px;padding:16px;max-width:400px;width:92%;background:var(--sf);color:var(--tx)}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+pre{white-space:pre-wrap;font:13px/1.7 Cairo,sans-serif;background:var(--ch);border-radius:12px;padding:12px;max-height:46vh;overflow:auto;margin:8px 0}
+</style>
+</head>
+<body>
+<div class="demo">معاينة تجريبية لتصميم التطبيق (القائمة كاملة: 308 صنفاً). لا يُرسل شيء ولا يُحفظ</div>
+<div class="app">
+ <section id="home">
+  <header><img src="data:image/jpeg;base64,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" alt="شعار جوكر العاصمة"><div><h1>جوكر العاصمة</h1><small>عدن - المنصورة - شارع خليفة</small></div><button class="cb" data-a="go" data-s="cart" aria-label="السلة">🛒<i id="cn" hidden></i></button></header>
+  <div class="pb" id="pbn" role="region" aria-roledescription="carousel" aria-label="إعلانات وعروض"><div class="pt" id="pt"></div><div class="pd" id="pd"></div></div>
+  <div class="pad"><input id="sr" type="search" placeholder="ابحث في القائمة..."></div>
+  <div id="chips"></div><div id="list"></div>
+  <div class="bar" id="bar" hidden><button class="btn" data-a="go" data-s="cart"><span id="bc"></span><span id="bt"></span></button></div>
+ </section>
+ <section id="cart" hidden>
+  <div class="tt"><button class="back" data-a="go" data-s="home" aria-label="رجوع">›</button><b>سلة الطلبات</b></div>
+  <div class="pad" id="cl"></div>
+  <div class="bar"><div class="row t" style="border:0;margin:0 0 8px;padding:0"><span>مجموع الأصناف</span><span id="ct"></span></div><div style="font-size:12px;color:var(--mu);margin:0 0 8px">+ رسوم التوصيل حسب منطقتك، تظهر في الخطوة التالية</div><button class="btn g" data-a="go" data-s="checkout">متابعة إتمام الطلب</button></div>
+ </section>
+ <section id="checkout" hidden>
+  <div class="tt"><button class="back" data-a="go" data-s="cart" aria-label="رجوع">›</button><b>إتمام الطلب</b></div>
+  <div class="pad">
+   <h2>بيانات العميل</h2>
+   <input id="nm" placeholder="الاسم"><input id="ph" type="tel" placeholder="رقم الهاتف">
+   <div class="ah"><h2>عنوان التوصيل</h2><div class="cbx" id="cbx"><input type="hidden" id="area" value=""><span class="mg" aria-hidden="true">🔍</span><input id="as" type="text" role="combobox" aria-expanded="false" aria-controls="ao" aria-autocomplete="list" autocomplete="off" placeholder="ابحث عن منطقتك..."><button type="button" class="cx" id="ax" aria-label="مسح" hidden>✕</button><div class="ol" id="ao" role="listbox" hidden></div></div></div>
+   <div id="fee" style="font-size:12px;color:var(--mu);margin-bottom:6px"></div>
+   <input id="st" placeholder="الشارع"><input id="hr" placeholder="الحارة"><textarea id="lm" rows="2" placeholder="أقرب معلم ووصف دقيق للعنوان"></textarea>
+   <div class="loc"><button data-a="loc">📍 موقعي الحالي</button><button data-a="loc">🗺️ من الخريطة</button></div><div class="ok" id="lo"></div>
+   <h2>طريقة الدفع</h2>
+   <div class="two"><button class="tile" data-a="pay" data-p="cash">💵 كاش عند الاستلام</button><button class="tile" data-a="pay" data-p="tr">🔁 تحويل</button></div>
+   <div id="pb"></div>
+   <h2>هل لديك ملاحظة على الطلب؟ (اختياري)</h2><textarea id="on" rows="2" placeholder="اكتب ملاحظتك هنا إن وجدت..."></textarea>
+   <h2>ملخص الطلب</h2><div id="sm"></div>
+  </div>
+  <div class="bar"><button class="btn g" data-a="send">📤 إرسال الطلب عبر واتساب</button></div>
+ </section>
+</div>
+<dialog id="dg"><b>هكذا تصل الفاتورة إلى واتساب المطعم</b><pre id="pr"></pre><a class="btn g" id="wa" target="_blank" rel="noopener" href="#">📤 فتح واتساب وإرسال الرسالة</a><div class="two"><button class="cp" data-a="cpm">نسخ الرسالة</button><button class="cp" data-a="close">إغلاق</button></div></dialog>
+<script>
+const C=[["البرجر","🍔",`برجر دجاج جريل|1800
+برجر زنجر|1700
+برجر زنجر دبل|3500
+برجر لحم دبل خارجي|6000
+برجر زنجر مع الشبس|2200
+برجر دجاج جريل دبل|3800
+برجر لحم خارجي|3000
+برجر دجاج جريل دبل مع الشبس|4000
+برجر زنجر دبل مع الشبس|4000
+برجر دجاج جريل مع الشبس|2300
+برجر لحم بلدي|4000
+برجر لحم دبل بلدي|8000`],["البيتزا","🍕",`بيتزا مارجريتا كبير|8000
+بيتزا لحم لانشون كبير|8000
+بيتزا جوكر العاصمة كبير|10500
+بيتزا خضار كبير|8000
+بيتزا مارجريتا وسط|7000
+بيتزا نوتيلا كبير|9000
+بيتزا نوتيلا وسط|8000
+بيتزا بحري كبير|10500
+بيتزا بحري وسط|9500
+بيتزا جوكر العاصمة وسط|9500
+بيتزا الفصول الأربعة كبير|10500
+بيتزا الفصول الأربعة وسط|9500
+بيتزا ماكس كبير|10500
+بيتزا ماكس وسط|9500
+بيتزا زنجر كبير|9000
+بيتزا زنجر وسط|8000
+بيتزا دجاج سوبريم كبير|9500
+بيتزا دجاج سوبريم وسط|8500
+بيتزا خضار وسط|7000
+بيتزا محبين الأجبان كبير|9000
+بيتزا محبين الأجبان وسط|8000
+بيتزا نقانق كبير|9000
+بيتزا نقانق وسط|8000
+بيتزا لحم لانشون وسط|7000
+بيتزا بالتونة كبير|9000
+بيتزا بالتونة وسط|8000`],["المشاوي","🍢",`سندوتش كباب دجاج|1200
+سندوتش كباب لحم|3000
+سندوتش شيش طاووق|1500
+سندوتش لحم أوصال|4000
+صحن شيش طاووق 3 أسياخ|5500
+صحن أوصال لحم 3 أسياخ|12000
+صحن كباب لحم 3 أسياخ|9000
+صحن كباب دجاج 3 أسياخ|4500
+سندويتش ماكس مشاوي|3500
+بروست على الفحم|7000
+صحن جوانح دجاج|5500
+صحن أوصال لحم 2 أسياخ|8000
+صحن كباب لحم 2 أسياخ|6000
+صحن مشاوي كبير|25000
+صحن مشاوي وسط|19400
+صحن مشاوي صغير|9700`],["البروست","🍗",`بروست رجل حراق|3500
+بروست صدر|4000
+بروست رجل|3500
+بروست صدر حراق|4000`],["الشاورما","🌯",`شاورما عربي|1400
+شاورما عربي مع الجبن|1800
+شاورما عربي في طبق|1600
+شاورما عربي مع الجبن في طبق|2000
+شاورما رغيف|1000
+شاورما دبل رغيف|1200
+شاورما صاروخ|3000
+شاورما صاروخ مع الجبن|3800
+صحن شاورما عربي مقطع|5000
+شاورما روتي بدون سلطة|1400
+شاورما روتي مع الجبن بدون سلطة|1800
+شاورما عربي دبل جبن|2200
+شاورما عربي دبل جبن في طبق|2400
+سندوتش شاورما رغيف مع الجبن|1400
+شاورما روتي|1200
+شاورما رغيف في طبق|1200
+شاورما دبل رغيف في طبق|1400
+صحن شاورما شامية|7000
+شاورما عربي بدون سلطة|1600
+شاورما عربي بدون سلطة في طبق|1800
+شاورما عربي بدون سلطة مع الجبن|1800
+شاورما عربي بدون سلطة مع الجبن في طبق|2200
+شاورما عربي صاروخ بدون سلطة|3200
+شاورما عربي صاروخ بدون سلطة مع الجبن|4000
+شاورما رغيف بدون سلطة|1200
+شاورما رغيف بدون سلطة دبل رغيف|1400
+شاورما رغيف بدون سلطة مع الجبن|1600
+شاورما رغيف بدون سلطة في طبق|1400
+شاورما دبل رغيف بدون سلطة في طبق|1600
+شاورما دبل رغيف بدون سلطة مع الجبن في طبق|2000
+صحن شاورما عربي مقطع بدون سلطة|6000
+صحن شاورما شامية بدون سلطة|9000`],["المكرونة","🍝",`مكرونة دجاج طويل|3500
+مكرونة تونة قصير|3500
+مكرونة خضار طويل|2500
+مكرونة سبايسي طويل|2500
+مكرونة ماكس طويل|5000
+مكرونة نقانق طويل|3500
+مكرونة دجاج قصير|3500
+مكرونة تونة طويل|3500
+مكرونة خضار قصير|2500
+مكرونة سبايسي قصير|2500
+مكرونة ماكس قصير|5000
+مكرونة نقانق قصير|3500`],["الأطباق","🍽️",`صحن كساديا|5000
+صحن بوب كورن|5000
+صحن كاليفورنيا|4000
+صحن بحري الجوكر|15000
+بروست ديرك|7000`],["الفطائر","🥧",`فطيرة جوكر العاصمة كبير|10500
+فطيرة جوكر العاصمة وسط|9500
+فطيرة زنجر كبير|9000
+فطيرة زنجر وسط|8000
+فطيرة دجاج سوبريم كبير|9000
+فطيرة دجاج سوبريم وسط|8000
+فطيرة خضار كبير|8000
+فطيرة خضار وسط|7000
+فطيرة محبين الأجبان كبير|8000
+فطيرة محبين الأجبان وسط|7000
+فطيرة مارجريتا كبير|8000
+فطيرة مارجريتا وسط|7000
+فطيرة نقانق كبير|9000
+فطيرة نقانق وسط|8000
+فطيرة لحم لانشون كبير|10000
+فطيرة لحم لانشون وسط|9000
+فطيرة نوتيلا كبير|10000
+فطيرة نوتيلا وسط|9000
+فطيرة بالتونة كبير|9000
+فطيرة بالتونة وسط|8000
+فطيرة عش البلبل كبير|9000
+فطيرة عش البلبل وسط|8000`],["الزنجر","🍗",`سندوتش زنجر|1200
+سندوتش زنجر مع الجبن|1600
+سندوتش زنجر مع الجبن والشبس|1900
+زنجر عربي|1700
+زنجر عربي مع الجبن|2100
+زنجر عربي دبل الجبن|2500
+زنجر صاروخ مع الجبن|4500
+زنجر صاروخ|3500
+زنجر رغيف|1200
+صحن زنجر عربي مع الجبن مقطع|7000
+صحن زنجر عربي مقطع|6000
+صحن زنجر|5000
+سندوتش زنجر مع الشبس|1500
+سندوتش زنجر في طبق|1400
+سندوتش زنجر مع الشبس في طبق|1700
+سندوتش زنجر مع الجبن والشبس في طبق|2100
+زنجر رغيف في طبق|1400
+زنجر رغيف مع الجبن في طبق|1800
+زنجر رغيف مع الجبن والشبس في طبق|2100`],["الشبس","🍟",`شبس مع الصوصات|1000
+شبس مع الجبن|1400
+شبس بارد|1000
+شبس مع الجبن بارد|1400`],["الفاهيتا","🌮",`ملفوف عربي|1500
+صحن فاهيتا|5000
+سندوتش فاهيتا|1200
+ملفوف عربي في طبق|1700
+ملفوف عربي مع الجبن|1900
+ملفوف عربي مع الجبن في طبق|2100
+ملفوف عربي صاروخ|3000
+ملفوف عربي صاروخ مع الجبن|3800
+سندوتش فاهيتا مع الجبن|1600
+سندوتش فاهيتا مع الجبن والشبس|1900
+ملفوف عربي مع الشبس|1800
+ملفوف عربي مع الجبن والشبس|2200
+ملفوف عربي مع الجبن والشبس في طبق|2400`],["اللخم","🥙",`بروست لخم|4000
+سندوتش لخم|2000
+لخم عربي|2000
+لخم عربي في طبق|2200
+لخم عربي مع الجبن|2500
+لخم عربي مع الجبن في طبق|2700
+لخم عربي صاروخ|4000
+لخم عربي صاروخ مع الجبن|5000
+لخم عربي مع الشبس|2500
+لخم عربي مع الجبن والشبس|3000
+لخم عربي مع الجبن والشبس في طبق|3200`],["البنجيز","🥙",`صحن بنجيز|5500
+سندوتش بنجيز|2000
+بنجيز عربي|2500
+بنجيز عربي في طبق|2700
+بنجيز عربي مع الجبن|3000
+بنجيز عربي مع الجبن في طبق|3200
+بنجيز عربي صاروخ|5000
+بنجيز عربي صاروخ مع الجبن|6000
+بنجيز عربي مع الشبس|3000
+بنجيز عربي مع الجبن والشبس|3500
+بنجيز عربي مع الجبن والشبس في طبق|3700`],["الشكن والجمبري والكرسبي","🍤",`تشكن فرايز كبير|4000
+تشكن فرايز صغير|3000
+بروست جمبري|6000
+بروست جمبري عرائسي|8000
+كرسبي رول|3500`],["العصائر والمشروبات","🥤",`مانجو طبيعي|1000
+مانجو مع التمر|1500
+مانجو مع الفراولة|1500
+عصير جوافة|1000
+جوافة مع العنب|1500
+جوافة مع الفراولة|1500
+عصير شمام|1000
+شمام مع الموز|1500
+شمام مع الفراولة|1500
+عصير عنب الفلفل صافي|1000
+عنب الفلفل مع الفراولة|1500
+عنب الفلفل مع الموز|1500
+عنب الفلفل مع الجوافة|1500
+عنب الفلفل مع الآيسكريم|1500
+عصير كوكتيل فواكه|1500
+عصير كنج العاصمة|2500
+عصير فراولة صافي|1000
+فراولة مع الحليب|1500
+فراولة نص ضربة|1500
+عصير كيوي|2000
+كيوي مع الفراولة|2500
+كيوي مع الموز والفراولة|3000
+عصير حمضيات|2000
+عصير موز مع الحليب|1000
+موز مع التمر|1500
+موز مع نوتيلا|1300
+موز مع أوريو|1500
+مكس موز|1500
+عصير دلع بنات|1200
+عصير عوار قلب|2000
+عصير أوريو|2000
+عصير جالكسي|2000
+عصير طبقات|2000
+عصير طبقتين|3000
+عرائسي سبيشل|3000
+عرائسي عائلي|3500
+عصير مكسرات|2000
+عصير أفوكادو صافي|2500
+أفوكادو مع الفراولة|3000
+أفوكادو مع المانجو|3000
+أفوكادو مع المكسرات|3000
+أفوكادو الجوكر العاصمة|3500
+أفوكادو مع الكيوي|3000
+أفوكادو مع كيوي والفراولة|3500
+عصير ليلة خميس|3000
+عصير السعادة|4000
+عصير ملكي|3000
+عصير برتقال كبس|3000
+عصير تفاح كبس|3000
+عصير أناناس كبس|3000
+عصير عنب كبس|3000
+عصير رمان كبس|3000
+عصير فيتامين سي|3000
+عصير جزر مع برتقال كبس|3000
+عصير جزر صافي|1000
+جزر مع البنجر|1200
+عصير جزر مع الطماطم|1200
+عصير زنجبيل أخضر|1000
+عصير برتقال خلاط|1000
+عصير تفاح خلاط|1000
+عصير أناناس خلاط|1500
+عصير عنب خلاط|1000
+عصير رمان خلاط|1500
+عصير عنب مع رمان|1500
+عصير عنب رمان فراولة|1500
+عصير عنب رمان مع الحليب|1500
+عصير ليمون إسباني|1200
+ليمون مع الحليب|500
+ليمون مع النعناع|500
+سلطة فواكه الكنج|3000
+سلطة فواكه وسط|2500
+سلطة فواكه صغير|2000
+سلطة فواكه مع الكريمة الكنج|3000
+سلطة فواكه مع الكريمة وسط|2500
+سلطة فواكه مع الكريمة صغير|2000
+ليمون|500
+سلاش|1000
+عصير مشكل جوكر العاصمة|2000
+عرائسي صغير|2000
+ميلك شيك نوتيلا|1500
+ميلك شيك فراولة|1500
+ميلك شيك أوريو|1500
+ميلك شيك فانيليا|1500
+ميلك الثريب|1000
+عصير كريم|1000
+ميلك شيك لوتس|1500
+ميلك شيك ماكس|1500
+عصير مشكل كبير|1500
+موهيتو|1000
+عصير حبحب|1000
+عصير زبيب|1500
+مانجو مع الحليب|1000
+عرائسي صافي|1500
+عصير الهناء|5000
+عصير سبسترول|2000
+عصير كريزي|3000
+شراب كينزا|500
+دبة ماء|300
+شراب ليفت أب خاص بالمطعم|700
+شراب سينالكو|500`],["الإضافات","➕",`جبن شرائح|400
+جبن الموزاريلا كبير خاص بالبيتزا|2000
+جبن الموزاريلا صغير خاص بالبيتزا|1500
+إضافة دجاج كبير خاص بالبيتزا|2000
+إضافة دجاج صغير خاص بالبيتزا|1500
+علبة جبن|800
+علبة صوص بروست|300
+علبة صوص الجوكر|300
+علبة مايونيز|300
+علبة سلطة بروست|300
+رغيف|100
+علبة صوص أحمر عدني|800
+شطة|100
+كاتشب|100
+طبق البروست فارغ|200
+طبق سندوتش فارغ|200`]];
+const cats=C.map(([n,e,r])=>({n,e,items:r.split("\n").map(l=>{const[a,b]=l.split("|");return{name:a,price:+b}})}));
+const P={};cats.forEach(c=>c.items.forEach(i=>P[i.name]=i.price));
+const AZ=[["صلاح الدين",8000],["الرباط",8000],["البريقة",7000],["التواهي",6500],["المدينة الخضراء",6500],["بئر احمد",6000],["العريش",4500],["كريتر",4500],["المعلا",4500],["القلوعة",4500],["الشعب",4500],["الشيخ إسحاق",4500],["الكراع",4000],["دار سعد",3500],["إنماء الجديدة",3500],["الحسوة",3500],["خط عدن تعز",3500],["إنماء",3000],["السيلة",3000],["الممدارة",3000],["الكمسري",3000],["مشروع مجور",3000],["جعولة",3000],["البساتين",3500],["بئر فضل",3000],["السفينة",2500],["التقنية",2500],["الإنشاءات",2500],["شارع الخمسين",2500],["الدرين",2500],["الكود العثماني",2500],["عمر المختار",2000],["عبدالقوي",2000],["الشيخ عثمان",2000],["كابوتا",2000],["كود بيجان",2000],["شواطئ عدن",2000],["شارع التسعين",2000],["عبدالعزيز",1500],["نجوي مكاوي",1500],["ريمي",1500],["الحجاز",1500],["شارع الكثيري",1500],["القاهرة",1500],["شارع السجن",1500],["مربع المنصورة",1000],["منطقة أخرى (اكتبها في وصف العنوان)",0]];
+const AR=AZ.map(a=>a[0]);
+const AC=[["الكريمي (يمني)","120443892","حساب بالريال اليمني"],["الكريمي (سعودي)","3022092404","حساب بالريال السعودي"],["القطيبي (يمني / سعودي / دولار)","63997196","يستقبل: ريال يمني، ريال سعودي، دولار"]];
+const HOLDER="محمد نجيب الخادم محمد";
+const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,",")+" ريال";
+const $=s=>document.querySelector(s);
+let cat=0,q="",cart={},notes={},pay="cash",acc=0,loc=false,last="";
+const cnt=()=>Object.values(cart).reduce((a,b)=>a+b,0);
+const tot=()=>Object.entries(cart).reduce((s,[k,v])=>s+P[k]*v,0);
+const ctl=n=>cart[n]?`<div class="q"><button data-a="add" data-n="${n}" data-d="-1">−</button><b>${cart[n]}</b><button data-a="add" data-n="${n}" data-d="1">+</button></div>`:`<button class="plus" data-a="add" data-n="${n}" data-d="1" aria-label="إضافة">+</button>`;
+function list(){
+ $("#pbn").hidden=!!q;
+ const its=q?cats.flatMap(c=>c.items).filter(i=>i.name.includes(q)):cats[cat].items;
+ $("#chips").innerHTML=q?"":cats.map((c,i)=>`<button class="chip${i==cat?" on":""}" data-a="cat" data-i="${i}">${c.e} ${c.n}</button>`).join("");
+ $("#list").innerHTML=its.map(i=>`<div class="it"><div class="ic">${q?"🍴":cats[cat].e}</div><div class="nm"><b>${i.name}</b><span>${fmt(i.price)}</span></div>${ctl(i.name)}</div>`).join("")||'<p class="mut">لا توجد نتائج</p>';
+}
+function bar(){const n=cnt();$("#cn").hidden=!n;$("#cn").textContent=n;$("#bar").hidden=!n||!$("#cart").hidden||!$("#checkout").hidden;$("#bc").textContent="عرض السلة ("+n+")";$("#bt").textContent=fmt(tot())}
+function cartV(){
+ const ks=Object.keys(cart);
+ $("#cl").innerHTML=ks.length?ks.map(k=>`<div class="ln"><div class="r"><div class="nm"><b>${k}</b><span style="color:var(--red)">${fmt(P[k]*cart[k])}</span></div>${ctl(k)}</div><input data-a="note" data-n="${k}" placeholder="ملاحظة على الصنف (مثال: بدون بصل)" value="${notes[k]||""}"></div>`).join(""):'<p class="mut">السلة فارغة، أضف أصنافاً من القائمة</p>';
+ $("#ct").textContent=fmt(tot());
+}
+function payV(){
+ document.querySelectorAll("[data-p]").forEach(b=>b.classList.toggle("on",b.dataset.p==pay));
+ $("#pb").innerHTML=pay=="cash"?'<p class="mut" style="padding:10px 0;text-align:start">ادفع نقداً للمندوب عند استلام طلبك.</p>':'<h2 style="font-size:14px">اختر الحساب الذي ستحوّل إليه:</h2>'+AC.map((a,i)=>`<div class="acc${i==acc?" on":""}" data-a="acc" data-i="${i}">${i==acc?"🔴":"⚪"} <b>${a[0]}</b></div>`).join("")+`<div class="box">اسم المستفيد: ${HOLDER}<br><small>${AC[acc][2]}</small><br><b>رقم الحساب: ${AC[acc][1]}</b> <button class="cp" data-a="cpa">نسخ</button><input id="tr" placeholder="رقم الحوالة أو اسم المرسل (اختياري)" style="background:var(--sf)"><b style="color:var(--red);font-size:13px">بعد التحويل أرسل صورة إشعار التحويل إلى واتساب المطعم 781999079</b></div>`;
+ sumV();
+}
+const fee=()=>{const v=$("#area").value;return v===""?null:AZ[+v][1]};
+const fd=()=>{const f=fee();return f===null?"اختر المنطقة":f>0?fmt(f):"يُحدد عند التأكيد"};
+function feeT(){const f=fee();$("#fee").textContent=f===null?"ابحث عن منطقتك واخترها من القائمة لتظهر رسوم التوصيل":f>0?"رسوم التوصيل: "+fmt(f)+" (تُضاف فوق قيمة الطلب)":"رسوم التوصيل تُحدد عند تأكيد الطلب"}
+function sumV(){$("#sm").innerHTML=`<div class="row"><span>المجموع (${cnt()} صنف)</span><span>${fmt(tot())}</span></div><div class="row"><span>التوصيل</span><span>${fd()}</span></div><div class="row"><span>طريقة الدفع</span><span>${pay=="cash"?"الدفع نقداً عند الاستلام":AC[acc][0]}</span></div><div class="row t"><span>الإجمالي</span><span>${fmt(tot()+(fee()||0))}</span></div>`}
+function go(s){["home","cart","checkout"].forEach(x=>$("#"+x).hidden=x!=s);if(s=="cart")cartV();if(s=="checkout")payV();if(s=="home")list();bar();scrollTo(0,0)}
+function build(){
+ const g=id=>$("#"+id).value.trim(),L=[];
+ L.push("🔔 *طلب جديد - جوكر العاصمة*","رقم الطلب: JC-"+(10000+Math.floor(Math.random()*89999)),"━━━━━━━━━━","👤 الاسم: "+g("nm"),"📞 الهاتف: "+g("ph"),"📍 المنطقة: "+AR[+$("#area").value],"🛣️ الشارع: "+g("st"),"🏘️ الحارة: "+g("hr"),"🏷️ أقرب معلم/وصف: "+g("lm"));
+ if(loc)L.push("🗺️ الموقع: رابط خريطة جوجل");
+ L.push("━━━━━━━━━━","🍔 *الأصناف:*");
+ if(Object.keys(notes).some(k=>cart[k]&&notes[k]))L.push("⚠️ *تنبيه: يوجد ملاحظات على بعض الأصناف*");
+ Object.entries(cart).forEach(([k,v])=>{L.push(v+" × "+k+" = "+fmt(P[k]*v));if(notes[k])L.push("   📝 *ملاحظة: "+notes[k]+"*")});
+ L.push("━━━━━━━━━━","المجموع: "+fmt(tot()),"التوصيل: "+fd(),"*الإجمالي: "+fmt(tot()+(fee()||0))+"*","━━━━━━━━━━","💳 الدفع: "+(pay=="cash"?"الدفع نقداً عند الاستلام":AC[acc][0]));
+ if(pay!="cash"){const t=$("#tr")&&$("#tr").value.trim();if(t)L.push("رقم الحوالة/اسم المرسل: "+t);L.push("📎 سأرسل صورة إشعار التحويل في هذه المحادثة")}
+ if(g("on"))L.push("📝 ملاحظات: "+g("on"));
+ return L.join("\n");
+}
+async function copy(t,b){try{await navigator.clipboard.writeText(t);b.textContent="تم النسخ ✓"}catch(e){b.textContent="انسخ يدوياً"}}
+document.addEventListener("click",e=>{
+ const t=e.target.closest("[data-a]");if(!t)return;const d=t.dataset,a=d.a;
+ if(a=="go")go(d.s);
+ else if(a=="cat"){cat=+d.i;list()}
+ else if(a=="add"){const n=d.n,v=(cart[n]||0)+ +d.d;if(v<=0){delete cart[n];delete notes[n]}else cart[n]=v;list();bar();if(!$("#cart").hidden)cartV();if(!$("#checkout").hidden)sumV()}
+ else if(a=="pay"){pay=d.p;payV()}
+ else if(a=="acc"){acc=+d.i;payV()}
+ else if(a=="cpa")copy(AC[acc][1],t);
+ else if(a=="loc"){loc=true;$("#lo").textContent="✓ تم تحديد الموقع (تجريبي)"}
+ else if(a=="send"){
+  if(!cnt()){alert("السلة فارغة");return}
+  let bad=false;["nm","ph","st","hr","lm"].forEach(id=>{const el=$("#"+id),x=!el.value.trim();el.classList.toggle("bad",x);bad=bad||x});
+  const ar=$("#area");$("#as").classList.toggle("bad",ar.value==="");if(bad||ar.value===""){alert("اختر المنطقة وأكمل الاسم والهاتف والشارع والحارة ووصف العنوان");return}
+  last=build();$("#pr").textContent=last;$("#wa").href="https://wa.me/967781999079?text="+encodeURIComponent(last);$("#dg").showModal()}
+ else if(a=="cpm")copy(last,t);
+ else if(a=="close")$("#dg").close();
+});
+document.addEventListener("input",e=>{const t=e.target;if(t.dataset.a=="note")notes[t.dataset.n]=t.value.trim();if(t.id=="sr"){q=t.value.trim();list()}});
+const nz=s=>s.toLowerCase().replace(/[\u064B-\u0652\u0640]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/ؤ/g,"و").replace(/ئ/g,"ي").replace(/\s+/g," ").trim();
+const SW=["مديريه","حي","منطقه","شارع"],HS=AZ.map(a=>nz(a[0])),OT=AZ.length-1;
+let act=-1,cur=[];
+function hits(v){const t=nz(v).split(" ").filter(x=>x&&!SW.includes(x)),r=[];for(let i=0;i<OT;i++)if(t.every(x=>HS[i].includes(x)))r.push(i);r.push(OT);return r}
+function ol(){cur=hits($("#as").value);act=-1;$("#ao").innerHTML=cur.map(i=>`<div class="op" role="option" data-i="${i}"><b>${AZ[i][0]}</b><small>${AZ[i][1]>0?"رسوم التوصيل: "+fmt(AZ[i][1]):"رسوم التوصيل تُحدد عند التأكيد"}</small></div>`).join("");$("#ao").hidden=false;$("#as").setAttribute("aria-expanded","true")}
+function cl(){$("#ao").hidden=true;$("#as").setAttribute("aria-expanded","false")}
+function pick(i){$("#area").value=i;$("#as").value=AZ[i][0];$("#as").classList.remove("bad");$("#ax").hidden=false;cl();$("#as").blur();feeT();sumV()}
+function hl(){document.querySelectorAll(".op").forEach((o,k)=>{o.classList.toggle("ac",k==act);if(k==act)o.scrollIntoView({block:"nearest"})})}
+$("#as").addEventListener("focus",ol);
+$("#as").addEventListener("input",()=>{if($("#area").value!==""){$("#area").value="";feeT();sumV()}$("#ax").hidden=!$("#as").value;ol()});
+$("#as").addEventListener("keydown",e=>{if(e.key=="ArrowDown"||e.key=="ArrowUp"){e.preventDefault();if($("#ao").hidden)ol();act=(act+(e.key=="ArrowDown"?1:-1)+cur.length)%cur.length;hl()}else if(e.key=="Enter"){if(act>=0){e.preventDefault();pick(cur[act])}}else if(e.key=="Escape")cl()});
+$("#ao").addEventListener("click",e=>{const o=e.target.closest(".op");if(o)pick(+o.dataset.i)});
+$("#ax").addEventListener("click",()=>{$("#as").value="";$("#ax").hidden=true;$("#area").value="";feeT();sumV();$("#as").focus()});
+document.addEventListener("click",e=>{if(!e.target.closest("#cbx"))cl()});
+feeT();
+const PROMOS=[ // ✏️ عدّل الإعلانات هنا: img (رابط صورة، اختياري) | emoji | title | price | old (سعر قديم مشطوب، 0 = بدون) | item (اسم الصنف في القائمة)
+{img:"",emoji:"🍕",title:"بيتزا جوكر العاصمة وسط",price:9500,old:0,item:"بيتزا جوكر العاصمة وسط"},
+{img:"",emoji:"🍔",title:"برجر زنجر دبل",price:3500,old:0,item:"برجر زنجر دبل"},
+{img:"",emoji:"🌯",title:"شاورما صاروخ",price:3000,old:0,item:"شاورما صاروخ"},
+{img:"",emoji:"🍤",title:"صحن بحري الجوكر",price:15000,old:0,item:"صحن بحري الجوكر"},
+{img:"",emoji:"🥤",title:"عصير كنج العاصمة",price:2500,old:0,item:"عصير كنج العاصمة"}];
+function openPromo(p){for(let c=0;c<cats.length;c++){const i=cats[c].items.findIndex(x=>x.name==p.item);if(i<0)continue;q="";$("#sr").value="";cat=c;list();const el=$("#list").children[i];if(el){el.classList.add("fl");el.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(()=>el.classList.remove("fl"),2200)}return}}
+function pbInit(){
+ const t=$("#pt"),d=$("#pd"),RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ t.innerHTML=PROMOS.map((p,i)=>`<div class="pc c${i%2}" role="group" aria-roledescription="slide" tabindex="0" data-i="${i}" aria-label="${p.title}"><div class="px"><small>اطلبه الآن</small><b>${p.title}</b><div class="pr"><span>${fmt(p.price)}</span>${p.old?`<s>${fmt(p.old)}</s>`:""}</div></div><div class="pi">${p.img?`<img src="${p.img}" alt="">`:p.emoji}</div></div>`).join("");
+ d.innerHTML=PROMOS.map((p,i)=>`<button aria-label="الإعلان ${i+1}" data-i="${i}"></button>`).join("");
+ const cards=[...t.children];let cur=0,seen=0,raf=0;
+ const dots=()=>[...d.children].forEach((b,k)=>b.classList.toggle("on",k==cur));
+ const go=i=>{cur=i;dots();const c=cards[i];t.scrollTo({left:c.offsetLeft-(t.clientWidth-c.offsetWidth)/2,behavior:RM?"auto":"smooth"})};
+ t.addEventListener("scroll",()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{const m=t.scrollLeft+t.clientWidth/2;let b=0,bd=1e9;cards.forEach((c,k)=>{const x=Math.abs(c.offsetLeft+c.offsetWidth/2-m);if(x<bd){bd=x;b=k}});if(b!=cur){cur=b;dots()}})});
+ ["pointerdown","touchstart","wheel"].forEach(ev=>t.addEventListener(ev,()=>seen=Date.now(),{passive:true}));
+ d.addEventListener("click",e=>{const b=e.target.closest("button");if(b){seen=Date.now();go(+b.dataset.i)}});
+ t.addEventListener("click",e=>{const c=e.target.closest(".pc");if(c)openPromo(PROMOS[+c.dataset.i])});
+ t.addEventListener("keydown",e=>{if(e.key=="Enter"){const c=e.target.closest(".pc");if(c)openPromo(PROMOS[+c.dataset.i])}});
+ if(!RM)setInterval(()=>{if($("#pbn").hidden||$("#home").hidden||Date.now()-seen<3500)return;go((cur+1)%PROMOS.length)},3500);
+ dots();
+}
+pbInit();list();bar();
+</script>
+</body>
+</html>

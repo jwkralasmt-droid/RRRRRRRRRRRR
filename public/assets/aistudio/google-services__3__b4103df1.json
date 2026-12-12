@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "970708996607",
+    "project_id": "joker-capital",
+    "storage_bucket": "joker-capital.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:970708996607:android:e1556ff1b2d4dbe56bd7ca",
+        "android_client_info": {
+          "package_name": "jokercapital.COM"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "970708996607-v9elomkdousba7o69lba9la15h2t767r.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBCU7pa3EasUTmoXFI6C743UR43PyRnn2k"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "970708996607-v9elomkdousba7o69lba9la15h2t767r.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

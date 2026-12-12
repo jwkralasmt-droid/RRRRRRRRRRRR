@@ -1,0 +1,178 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.matches('^[a-zA-Z0-9_\\-]{1,128}$');
+    }
+
+    function isAdmin() {
+      return request.auth != null && (
+        (
+          request.auth.token.email == 'jwkralasmt@gmail.com'
+          && request.auth.token.email_verified == true
+        )
+        || exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    match /users/{userId} {
+      function validUser(data) {
+        return data.keys().hasAll(['uid', 'name', 'phone', 'createdAt', 'updatedAt'])
+          && data.keys().hasOnly([
+            'uid', 'name', 'email', 'phone', 'phoneVerified',
+            'defaultAreaIndex', 'defaultStreet', 'defaultNeighborhood',
+            'defaultLandmark', 'createdAt', 'updatedAt'
+          ])
+          && data.uid == request.auth.uid
+          && data.name is string && data.name.size() >= 2 && data.name.size() <= 80
+          && (!('email' in data) || (data.email is string && data.email.size() <= 160))
+          && data.phone is string && (data.phone == '' || data.phone.matches('^\\+[1-9][0-9]{6,14}$'))
+          && (!('phoneVerified' in data) || data.phoneVerified is bool)
+          && (!('defaultAreaIndex' in data) || (data.defaultAreaIndex is int && data.defaultAreaIndex >= 0 && data.defaultAreaIndex <= 200))
+          && (!('defaultStreet' in data) || (data.defaultStreet is string && data.defaultStreet.size() <= 120))
+          && (!('defaultNeighborhood' in data) || (data.defaultNeighborhood is string && data.defaultNeighborhood.size() <= 120))
+          && (!('defaultLandmark' in data) || (data.defaultLandmark is string && data.defaultLandmark.size() <= 250));
+      }
+
+      allow get: if isValidId(userId) && request.auth != null && request.auth.uid == userId;
+      allow list: if false;
+      allow create: if isValidId(userId)
+        && request.auth != null && request.auth.uid == userId
+        && validUser(request.resource.data)
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time;
+      allow update: if isValidId(userId)
+        && request.auth != null && request.auth.uid == userId
+        && validUser(request.resource.data)
+        && request.resource.data.uid == resource.data.uid
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.updatedAt == request.time
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'name', 'email', 'phone', 'phoneVerified', 'defaultAreaIndex',
+          'defaultStreet', 'defaultNeighborhood', 'defaultLandmark', 'updatedAt'
+        ]);
+      allow delete: if false;
+    }
+
+    match /orders/{orderId} {
+      function validOrder(data) {
+        return data.keys().hasAll([
+            'orderNumber', 'userId', 'customerName', 'customerPhone',
+            'areaName', 'areaIndex', 'street', 'neighborhood', 'landmark',
+            'items', 'subtotal', 'deliveryFee', 'total', 'paymentMethod',
+            'status', 'createdAt', 'updatedAt'
+          ])
+          && data.keys().hasOnly([
+            'orderNumber', 'userId', 'customerName', 'customerPhone',
+            'areaName', 'areaIndex', 'street', 'neighborhood', 'landmark',
+            'locationLat', 'locationLng', 'items', 'subtotal', 'deliveryFee',
+            'total', 'paymentMethod', 'bankAccountName', 'transferRef',
+            'orderNote', 'status', 'createdAt', 'updatedAt'
+          ])
+          && data.orderNumber is string && data.orderNumber.matches('^JC-[0-9]{5,10}$')
+          && data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128
+          && data.customerName is string && data.customerName.size() >= 2 && data.customerName.size() <= 80
+          && data.customerPhone is string && data.customerPhone.matches('^\\+[1-9][0-9]{6,14}$')
+          && data.areaName is string && data.areaName.size() >= 2 && data.areaName.size() <= 80
+          && data.areaIndex is int && data.areaIndex >= 0 && data.areaIndex <= 200
+          && data.street is string && data.street.size() >= 1 && data.street.size() <= 120
+          && data.neighborhood is string && data.neighborhood.size() >= 1 && data.neighborhood.size() <= 120
+          && data.landmark is string && data.landmark.size() >= 1 && data.landmark.size() <= 300
+          && data.items is list && data.items.size() >= 1 && data.items.size() <= 60
+          && data.items[0] is map
+          && data.items[0].name is string && data.items[0].name.size() >= 1 && data.items[0].name.size() <= 120
+          && data.items[0].price is number && data.items[0].price >= 0 && data.items[0].price <= 500000
+          && data.items[0].qty is int && data.items[0].qty >= 1 && data.items[0].qty <= 99
+          && data.subtotal is number && data.subtotal >= 100 && data.subtotal <= 5000000
+          && data.deliveryFee is number && data.deliveryFee >= 0 && data.deliveryFee <= 200000
+          && data.total == data.subtotal + data.deliveryFee
+          && data.paymentMethod in ['cash', 'transfer']
+          && data.status in ['sent_to_whatsapp', 'confirmed', 'cancelled'];
+      }
+
+      allow get: if isValidId(orderId) && request.auth != null && (resource.data.userId == request.auth.uid || isAdmin());
+      allow list: if request.auth != null && (resource.data.userId == request.auth.uid || isAdmin());
+      allow create: if isValidId(orderId)
+        && request.auth != null
+        && validOrder(request.resource.data)
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.status == 'sent_to_whatsapp'
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time;
+      allow update: if isValidId(orderId)
+        && request.auth != null
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'updatedAt'])
+        && request.resource.data.status in ['sent_to_whatsapp', 'confirmed', 'cancelled']
+        && request.resource.data.updatedAt == request.time
+        && (
+          isAdmin()
+          || (
+            resource.data.userId == request.auth.uid
+            && resource.data.status == 'sent_to_whatsapp'
+            && request.resource.data.status == 'cancelled'
+          )
+        );
+      allow delete: if false;
+    }
+
+    match /storefront/{docId} {
+      function validStorefront(data) {
+        return data.keys().hasAll(['settings', 'categories', 'promos', 'zones', 'bankAccounts', 'updatedBy', 'updatedAt'])
+          && data.keys().hasOnly(['settings', 'categories', 'promos', 'zones', 'bankAccounts', 'updatedBy', 'updatedAt'])
+          && data.settings is map
+          && data.settings.keys().hasAll([
+            'restaurantName', 'restaurantSubtitle', 'heroTitle', 'heroSubtitle',
+            'announcementBanner', 'isStoreOpen', 'whatsappIntl', 'whatsappLocal',
+            'accountHolder', 'currencyLabel'
+          ])
+          && data.settings.restaurantName is string && data.settings.restaurantName.size() >= 1 && data.settings.restaurantName.size() <= 80
+          && data.settings.restaurantSubtitle is string && data.settings.restaurantSubtitle.size() >= 1 && data.settings.restaurantSubtitle.size() <= 160
+          && data.settings.heroTitle is string && data.settings.heroTitle.size() >= 1 && data.settings.heroTitle.size() <= 120
+          && data.settings.heroSubtitle is string && data.settings.heroSubtitle.size() >= 1 && data.settings.heroSubtitle.size() <= 200
+          && data.settings.announcementBanner is string && data.settings.announcementBanner.size() <= 200
+          && data.settings.isStoreOpen is bool
+          && data.settings.whatsappIntl is string && data.settings.whatsappIntl.matches('^[0-9]{6,20}$')
+          && data.settings.whatsappLocal is string && data.settings.whatsappLocal.matches('^[0-9]{6,20}$')
+          && data.settings.accountHolder is string && data.settings.accountHolder.size() >= 1 && data.settings.accountHolder.size() <= 120
+          && data.settings.currencyLabel is string && data.settings.currencyLabel.size() >= 1 && data.settings.currencyLabel.size() <= 20
+          && data.categories is list && data.categories.size() >= 1 && data.categories.size() <= 30
+          && data.promos is list && data.promos.size() <= 25
+          && data.zones is list && data.zones.size() >= 1 && data.zones.size() <= 200
+          && data.bankAccounts is list && data.bankAccounts.size() <= 20
+          && data.updatedBy == request.auth.uid
+          && data.updatedAt == request.time;
+      }
+
+      allow get: if docId == 'public';
+      allow list: if false;
+      allow create, update: if docId == 'public'
+        && isAdmin()
+        && validStorefront(request.resource.data);
+      allow delete: if false;
+    }
+
+    match /storefront_admin/{docId} {
+      allow get: if docId == 'security' && isAdmin();
+      allow list: if false;
+      allow create, update: if docId == 'security'
+        && isAdmin()
+        && request.resource.data.keys().hasAll(['passcodeSalt', 'passcodeHash', 'updatedBy', 'updatedAt'])
+        && request.resource.data.keys().hasOnly(['passcodeSalt', 'passcodeHash', 'updatedBy', 'updatedAt'])
+        && request.resource.data.passcodeSalt is string && request.resource.data.passcodeSalt.matches('^[a-fA-F0-9]{16,64}$')
+        && request.resource.data.passcodeHash is string && request.resource.data.passcodeHash.matches('^[a-fA-F0-9]{64,128}$')
+        && request.resource.data.updatedBy == request.auth.uid
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if false;
+    }
+
+    match /admins/{adminUid} {
+      allow get: if isValidId(adminUid) && request.auth != null && (request.auth.uid == adminUid || isAdmin());
+      allow list: if false;
+      allow write: if false;
+    }
+  }
+}

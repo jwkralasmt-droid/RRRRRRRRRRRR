@@ -1,0 +1,10 @@
+{
+  "name": "Remix جوكر العاصمة - خدمة التوصيل",
+  "description": "التطبيق الرسمي لمطعم جوكر العاصمة في عدن (المنصورة - شارع خليفة) لتصفح القائمة الكاملة والطلب السريع عبر واتساب وتتبع الطلبات.",
+  "requestFramePermissions": [
+    "geolocation"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

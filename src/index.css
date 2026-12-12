@@ -1,0 +1,72 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --android-inset-top: 0px;
+  --android-inset-bottom: 0px;
+  --android-inset-left: 0px;
+  --android-inset-right: 0px;
+  --safe-top: max(env(safe-area-inset-top, 0px), var(--android-inset-top));
+  --safe-bottom: max(env(safe-area-inset-bottom, 0px), var(--android-inset-bottom));
+  --safe-left: max(env(safe-area-inset-left, 0px), var(--android-inset-left));
+  --safe-right: max(env(safe-area-inset-right, 0px), var(--android-inset-right));
+}
+
+@layer base {
+  html {
+    font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+    overscroll-behavior-y: contain;
+  }
+
+  body {
+    min-height: 100dvh;
+    overscroll-behavior-y: contain;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .font-mono-num {
+    font-family: 'IBM Plex Mono', 'Cairo', monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Edge-to-Edge Safe Area helpers */
+.pt-safe {
+  padding-top: var(--safe-top);
+}
+
+.pb-safe {
+  padding-bottom: var(--safe-bottom);
+}
+
+.px-safe {
+  padding-left: var(--safe-left);
+  padding-right: var(--safe-right);
+}
+
+/* Custom thin scrollbar for category rail */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes itemHighlight {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(227, 30, 36, 0);
+  }
+  20%, 60% {
+    box-shadow: 0 0 0 3px rgba(227, 30, 36, 0.85);
+  }
+}
+
+.animate-item-highlight {
+  animation: itemHighlight 2.2s ease-in-out;
+}
