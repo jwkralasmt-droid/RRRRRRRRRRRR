@@ -1,0 +1,6 @@
+name = "restaurant-orders"
+main = "worker.js"
+compatibility_date = "2026-12-23"
+
+[secrets]
+required = ["WA_TOKEN", "PHONE_ID", "RESTAURANT_PHONE", "GRAPH_VERSION"]
